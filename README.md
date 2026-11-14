@@ -1,4 +1,6 @@
 # Arizona&Rodina Helper https://mtgmods.com/helper
+<img width="1951" height="1268" alt="image" src="https://github.com/user-attachments/assets/0b82dd28-866e-4557-b3fa-7a61d493e018" />
+
 
 
 ## ℹ️ Универсальный хелпер для игроков Arizona Online & Rodina Online!
@@ -9,11 +11,9 @@
 - 💻 ARIZONA GAMES LAUNCHER (ПК)
 
 
-## 🔥 Так-же есть и платная VIP версия хелпера!
-✔️ Без ограничений
-✔️ Больше функций
-✔️ Намного удобнее
-👉 [Купить VIP](https://mtgmods.com/vip)
+## 🔥 Так-же есть и платная версия хелпера!
+<img width="1785" height="1272" alt="image" src="https://github.com/user-attachments/assets/bc602e3f-4efa-4c8e-921e-2ad00358230b" />
+## 👉 Приобрести https://mtgmods.com/vip 
 
 ## 📜 Инструкция по использованию и команды:
 - Открыть меню хелпера: /helper или F2

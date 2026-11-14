@@ -1,5 +1,4 @@
 # Arizona&Rodina Helper https://mtgmods.com/helper
-![photo_2025-12-21_22-00-07](https://github.com/user-attachments/assets/8a6201aa-9816-43a6-9c61-0fc36e754e8e)
 
 
 ## ℹ️ Универсальный хелпер для игроков Arizona Online & Rodina Online!
@@ -14,19 +13,10 @@
 ✔️ Без ограничений
 ✔️ Больше функций
 ✔️ Намного удобнее
-👉 [Купить VIP](https://t.me/mtgmods/60)
+👉 [Купить VIP](https://mtgmods.com/vip)
 
 ## 📜 Инструкция по использованию и команды:
 - Открыть меню хелпера: /helper или F2
 
-## 🤖 Авто-установка Arizona&Rodina Helper на MOBILE:
-- Установить [лаунчер MonetLoader](https://github.com/MTGMODS/arz_monetloader/releases/latest)
-- В игре ввести /mtg и выбрать Arizona&Rodina Helper
-
-## 📥 Скачать Arizona&Rodina Helper для ручной установки:
-- [Lua файл хелпера](https://github.com/MTGMODS/arizona-helper/releases/latest)
-- [Гайд по установке](https://t.me/mtgmods/48) 
-
-## 📝 Гайд по ручной установке конфигов с облака (на случай ошибки):
-- https://youtu.be/9aW6spWsDUE
-
+## 📥 Скачать Arizona&Rodina Helper:
+- https://mtgmods.com/helper/download

@@ -10329,7 +10329,6 @@ if not (isMode('ghetto') or isMode('mafia')) then
 					sampProcessChatInput('/doklad_post_stop')
 					MODULE.Post.Window[0] = false
 					MODULE.Post.active = false
-					MODULE.Post.time = 0
 					MODULE.Post.start_time = 0
 					MODULE.Post.current_time = 0
 					MODULE.Post.code = 'CODE 4'
@@ -10844,7 +10843,6 @@ if isMode('police') or isMode('fbi') then
 					sampProcessChatInput('/doklad_patrool_stop')
 					MODULE.Patrool.Window[0] = false
 					MODULE.Patrool.active = false
-					MODULE.Patrool.time = 0
 					MODULE.Patrool.start_time = 0
 					MODULE.Patrool.current_time = 0
 					MODULE.Patrool.code = 'CODE 4'

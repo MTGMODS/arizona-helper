@@ -1405,7 +1405,7 @@ local MODULE = {
 	},
 	Patrool = {
 		Window = imgui.new.bool(),
-		ComboMark = imgui.new.int(1),
+		ComboMark = imgui.new.int(0),
 		marks = {'ADAM', 'LINCOLN', 'MARY', 'KING', 'HENRY', 'AIR', 'ASD', 'CHARLIE', 'ROBERT', 'SUPERVISOR', 'DAVID', 'EDWARD', 'NORA'},
 		ImItemsMark = nil,
 		ComboCode = imgui.new.int(5),
@@ -1417,7 +1417,6 @@ local MODULE = {
 		time = 0,
 		last_doklad_interval = 0,
 		code = 'CODE 4',
-		mark = 'ADAM',
 	},
 	SumMenu = {
 		Window = imgui.new.bool(),
@@ -1995,11 +1994,8 @@ MODULE.Binder.tags = {
 		category = "Полиция",
 		mode = "police",
 		func = function()
-			if IS_MOBILE then
-				return MODULE.Patrool.mark .. '-' .. MODULE.MOBILE_PLAYER_ID
-			else
-				return MODULE.Patrool.mark .. '-' .. select(2, sampGetPlayerIdByCharHandle(PLAYER_PED))
-			end
+			local mark = MODULE.Patrool.marks[MODULE.Patrool.ComboMark[0] + 1]
+			return mark .. '-' .. MODULE.Binder.tag.my_id()
 		end
 	},
 	{
@@ -5673,13 +5669,17 @@ function sampev.onServerMessage(color, text)
 		if ((MODULE.Wanted.checker) and (text:find('^%[Ошибка%].+Игроков с таким уровнем розыска нету'))) then 
 			return false 
 		end
-		if ((MODULE.Patrool.active) and (text:find('^На этом автомобиле уже установлена маркировка.'))) then
+		if MODULE.Patrool.active and text:find('На этом автомобиле уже установлена маркировка', 1, true) and isCharInAnyCar(PLAYER_PED) then
+			local vehicle = storeCarCharIsInNoSave(PLAYER_PED)
+			local patrol_start = MODULE.Patrool.start_time
 			msg('Меняю маркировку в транспорте...')
 			sampSendChat('/delvdesc')
 			lua_thread.create(function()
 				wait(5000)
-				sampSendChat('/vdesc ' .. MODULE.Binder.tag.get_patrool_mark())
-			end)		
+				if MODULE.Patrool.active and MODULE.Patrool.start_time == patrol_start and isCharInAnyCar(PLAYER_PED) and storeCarCharIsInNoSave(PLAYER_PED) == vehicle then
+					sampSendChat('/vdesc ' .. MODULE.Binder.tag.get_patrool_mark())
+				end
+			end)
 		end
 		if text:find('^%[Информация%] {ffffff}Вы подобрали обломок, теперь вам нужно отнести его и {ff0000}положить в общую кучу') then
 			msg('Вы подобрали завал, теперь вам нужно отнести его в общую кучу!')
@@ -10855,9 +10855,7 @@ if isMode('police') or isMode('fbi') then
 				imgui.Text(fa.CIRCLE_INFO .. u8(' Ваша маркировка: '))
 				imgui.SameLine()
 				imgui.PushItemWidth(150 * settings.ui.dpi)
-				if imgui.Combo('##patrool_mark', MODULE.Patrool.ComboMark, MODULE.Patrool.ImItemsMark, #MODULE.Patrool.marks) then
-					MODULE.Patrool.mark = MODULE.Patrool.marks[MODULE.Patrool.ComboMark[0] + 1] 
-				end
+				imgui.Combo('##patrool_mark', MODULE.Patrool.ComboMark, MODULE.Patrool.ImItemsMark, #MODULE.Patrool.marks)
 				imgui.Separator()
 				imgui.Text(fa.CIRCLE_INFO .. u8(' Ваше состояние: '))
 				imgui.SameLine()

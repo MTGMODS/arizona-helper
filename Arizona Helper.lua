@@ -5663,22 +5663,18 @@ function sampev.onServerMessage(color, text)
 			printStringNow(MODULE.Wanted.afind and 'AUTO FIND' or 'FIND', 500)
 			return false
 		end
-		if ((MODULE.Wanted.checker) and (text:find('^%[Ошибка%] %{FFFFFF%}Используй: %/wanted %[уровень розыска 1%-6%]') or text:find('^%[Ошибка%] %{FFFFFF%}Используйте: %/wanted %[уровень розыска 1%-6%]'))) then
+		if MODULE.Wanted.checker and (text:find('^%[Ошибка%] %{FFFFFF%}Используй: %/wanted %[уровень розыска 1%-6%]') or text:find('^%[Ошибка%] %{FFFFFF%}Используйте: %/wanted %[уровень розыска 1%-6%]')) then
 			return false
 		end
-		if ((MODULE.Wanted.checker) and (text:find('^%[Ошибка%].+Игроков с таким уровнем розыска нету'))) then 
-			return false 
+		if MODULE.Wanted.checker and text:find('^%[Ошибка%].+Игроков с таким уровнем розыска нету') then 
+			return false
 		end
-		if MODULE.Patrool.active and text:find('На этом автомобиле уже установлена маркировка', 1, true) and isCharInAnyCar(PLAYER_PED) then
-			local vehicle = storeCarCharIsInNoSave(PLAYER_PED)
-			local patrol_start = MODULE.Patrool.start_time
+		if MODULE.Patrool.active and text:find('На этом автомобиле уже установлена маркировка', 1, true) then
 			msg('Меняю маркировку в транспорте...')
 			sampSendChat('/delvdesc')
 			lua_thread.create(function()
 				wait(5000)
-				if MODULE.Patrool.active and MODULE.Patrool.start_time == patrol_start and isCharInAnyCar(PLAYER_PED) and storeCarCharIsInNoSave(PLAYER_PED) == vehicle then
-					sampSendChat('/vdesc ' .. MODULE.Binder.tag.get_patrool_mark())
-				end
+				sampSendChat('/vdesc ' .. MODULE.Binder.tag.get_patrool_mark())
 			end)
 		end
 		if text:find('^%[Информация%] {ffffff}Вы подобрали обломок, теперь вам нужно отнести его и {ff0000}положить в общую кучу') then
